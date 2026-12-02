@@ -2,31 +2,28 @@
 name = "postgrids"
 version = "0.0.0"
 edition = "2021"
+authors = ["Berwyn Powell"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/BIS-Brecon/postgrids"
+description = "Postgres extension for working with British and Irish national grid strings."
 
 [lib]
 crate-type = ["cdylib", "lib"]
 
-[[bin]]
-name = "pgrx_embed_postgrids"
-path = "./src/bin/pgrx_embed.rs"
-
 [features]
-default = ["pg13"]
-pg12 = ["pgrx/pg12", "pgrx-tests/pg12"]
-pg13 = ["pgrx/pg13", "pgrx-tests/pg13"]
-pg14 = ["pgrx/pg14", "pgrx-tests/pg14"]
+default = ["pg17"]
 pg15 = ["pgrx/pg15", "pgrx-tests/pg15"]
 pg16 = ["pgrx/pg16", "pgrx-tests/pg16"]
 pg17 = ["pgrx/pg17", "pgrx-tests/pg17"]
 pg_test = []
 
 [dependencies]
-pgrx = "=0.12.9"
-gridish = { version = "1.0", features = ["tetrads", "serde"] }
+pgrx = "=0.20.1"
+gridish = { version = "2.0", features = ["tetrads", "quadrants", "serde"] }
 serde = { version = "1.0", features = ["derive"] }
 
 [dev-dependencies]
-pgrx-tests = "=0.12.9"
+pgrx-tests = "=0.20.1"
 
 [profile.dev]
 panic = "unwind"
@@ -36,3 +33,5 @@ panic = "unwind"
 opt-level = 3
 lto = "thin"
 codegen-units = 1
+
+[package.metadata.deb]

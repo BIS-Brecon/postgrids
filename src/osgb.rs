@@ -61,7 +61,7 @@ pub fn osgb_is_valid(string: &str) -> bool {
 
 #[pg_extern]
 pub fn osgb_precision(grid: OSGB) -> i32 {
-    grid.0.precision().metres() as i32
+    grid.0.resolution().metres() as i32
 }
 
 #[pg_extern]

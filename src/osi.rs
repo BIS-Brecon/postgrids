@@ -61,7 +61,7 @@ pub fn osi_is_valid(string: &str) -> bool {
 
 #[pg_extern]
 pub fn osi_precision(grid: OSI) -> i32 {
-    grid.0.precision().metres() as i32
+    grid.0.resolution().metres() as i32
 }
 
 #[pg_extern]
